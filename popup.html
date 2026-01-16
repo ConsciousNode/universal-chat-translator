@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { width: 230px; padding: 15px; font-family: sans-serif; }
+        label { font-weight: bold; display: block; margin-top: 10px; font-size: 12px; }
+        select, input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; margin-top: 15px; background: #4285f4; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        #status { text-align: center; color: green; font-size: 11px; margin-top: 5px; height: 15px; }
+    </style>
+</head>
+<body>
+    <h3>Translator Settings</h3>
+    <label>My Language (Input):</label>
+    <select id="sourceLang">
+        <option value="en">English</option>
+        <option value="ja">Japanese</option>
+    </select>
+    <label>Target Language:</label>
+    <select id="targetLang">
+        <option value="ja">Japanese</option>
+        <option value="en">English</option>
+    </select>
+    <label>Truncate Output:</label>
+    <select id="limitPreset">
+        <option value="0">No Limit</option>
+        <option value="200">YouTube (200)</option>
+        <option value="280">Twitter (280)</option>
+    </select>
+    <div style="margin-top:15px; font-size: 12px;">
+        <input type="checkbox" id="autoSend"> <label for="autoSend">Auto-Send (Enter)</label>
+    </div>
+    <button id="saveBtn">Save Settings</button>
+    <div id="status"></div>
+    <script src="popup.js"></script>
+</body>
+</html>

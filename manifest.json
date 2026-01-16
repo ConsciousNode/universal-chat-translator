@@ -1,0 +1,20 @@
+{
+  "name": "Universal Chat Translator",
+  "version": "3.0",
+  "manifest_version": 3,
+  "background": { "service_worker": "background.js" },
+  "permissions": ["activeTab", "commands", "storage", "scripting"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "action": { "default_popup": "popup.html" },
+  "commands": {
+    "translate_input": {
+      "suggested_key": { "default": "Alt+X" },
+      "description": "Translate chat input"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "all_frames": true
+  }]
+}
